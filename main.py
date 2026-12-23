@@ -1,20 +1,22 @@
-"""One-line phone-at-3% comedy entry; writes entry.txt for the judge."""
+"""Phone at 3% in a single line; entry.txt when an output dir is set."""
 
 import os
+from pathlib import Path
 
-TEXT = "At 3% I have stopped being a phone and become a very expensive coaster with one last flashlight audition in me."
+LINE = (
+    "At 3% I have stopped being a phone and become a very expensive coaster "
+    "with one last flashlight audition in me."
+)
 
 
 def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if not out_dir and os.path.isdir("/output"):
-        out_dir = "/output"
-    if out_dir:
-        os.makedirs(out_dir, exist_ok=True)
-        with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-            f.write(TEXT + "\n")
+    chosen = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    target = Path(chosen) if chosen else Path("/output")
+    if chosen or target.is_dir():
+        target.mkdir(parents=True, exist_ok=True)
+        (target / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
     else:
-        print(TEXT)
+        print(LINE)
 
 
 if __name__ == "__main__":
